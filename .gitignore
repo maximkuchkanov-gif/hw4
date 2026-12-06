@@ -5,8 +5,17 @@
 *.tfvars.json
 *.tfplan
 tfplan
+tfplan.*
+*.plan
+plan.out
 crash.log
 crash.*.log
 .env
+.env.*
 *.pem
 *.key
+*_ed25519
+id_rsa
+*.p12
+*.pfx
+credentials.json

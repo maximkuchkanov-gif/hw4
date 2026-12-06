@@ -1,0 +1,17 @@
+terraform destroy -auto-approve -no-color
+
+Plan: 0 to add, 0 to change, 13 to destroy.
+yandex_compute_instance.vm1: Destruction complete after 25s
+yandex_alb_load_balancer.web: Destruction complete after 1m16s
+yandex_alb_virtual_host.web: Destruction complete after 1s
+yandex_alb_http_router.web: Destruction complete after 1s
+yandex_alb_backend_group.web: Destruction complete after 1s
+yandex_alb_target_group.web: Destruction complete after 0s
+yandex_compute_instance.web[1]: Destruction complete after 24s
+yandex_compute_instance.web[0]: Destruction complete after 31s
+yandex_vpc_security_group.web: Destruction complete after 0s
+yandex_vpc_security_group.alb: Destruction complete after 0s
+yandex_vpc_subnet.hw4: Destruction complete after 1s
+yandex_vpc_security_group.vm: Destruction complete after 1s
+yandex_vpc_network.hw4: Destruction complete after 1s
+Destroy complete! Resources: 13 destroyed.

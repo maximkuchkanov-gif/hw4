@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Инфраструктура домашнего задания №4</title>
+  <desc id="desc">Пользователь обращается к публичному ALB на порту 80. ALB направляет HTTP на порт 8080 серверов web-1 и web-2 и проверяет /health. Доступ по SSH к серверам идёт через myvm. Прямой HTTP с myvm блокирует web-sec.</desc>
+  <defs>
+    <marker id="blue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
+    <marker id="purple-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #172033; }
+      .title { font-size: 23px; font-weight: 700; }
+      .group { font-size: 18px; font-weight: 700; }
+      .name { font-size: 20px; font-weight: 700; }
+      .detail { font-size: 16px; }
+      .label { font-size: 16px; font-weight: 700; }
+      .note { font-size: 14px; }
+      .traffic { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#blue-arrow); }
+      .health { fill: none; stroke: #15803d; stroke-width: 3; stroke-dasharray: 8 6; marker-end: url(#green-arrow); }
+      .ssh { fill: none; stroke: #7c3aed; stroke-width: 3; marker-end: url(#purple-arrow); }
+      .blocked { fill: none; stroke: #dc2626; stroke-width: 3; stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="40" y="42" class="title">ДЗ №4: сеть и балансировщик</text>
+
+  <rect x="285" y="70" width="950" height="600" rx="20" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="310" y="103" class="group">Сеть hw4</text>
+  <rect x="305" y="120" width="910" height="525" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="325" y="150" class="group">Подсеть hw4-subnet · 10.10.0.0/24</text>
+
+  <rect x="35" y="270" width="205" height="105" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="57" y="310" class="name">Пользователь</text>
+  <text x="57" y="339" class="detail">Интернет</text>
+
+  <rect x="355" y="195" width="255" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="375" y="230" class="name">ALB alb · порт 80</text>
+  <text x="375" y="259" class="detail">Публичный IP</text>
+  <text x="375" y="287" class="detail">Группа alb-sec</text>
+
+  <rect x="355" y="445" width="255" height="130" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="375" y="480" class="name">myvm</text>
+  <text x="375" y="508" class="detail">10.10.0.22 · публичный IP</text>
+  <text x="375" y="536" class="detail">SSH · группа vm-sec</text>
+
+  <rect x="905" y="190" width="280" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="925" y="228" class="name">web-1</text>
+  <text x="925" y="257" class="detail">10.10.0.21:8080</text>
+  <text x="925" y="285" class="detail">Без публичного IP · web-sec</text>
+
+  <rect x="905" y="425" width="280" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="925" y="463" class="name">web-2</text>
+  <text x="925" y="492" class="detail">10.10.0.17:8080</text>
+  <text x="925" y="520" class="detail">Без публичного IP · web-sec</text>
+
+  <path class="traffic" d="M240 295 L355 240"/>
+  <text x="248" y="222" class="label" fill="#2563eb">HTTP 80</text>
+  <path class="ssh" d="M240 350 L355 490"/>
+  <text x="245" y="431" class="label" fill="#7c3aed">SSH 22</text>
+  <text x="45" y="405" class="note">SSH только с разрешённого IP</text>
+
+  <path class="traffic" d="M610 226 L905 226"/>
+  <text x="710" y="214" class="label" fill="#2563eb">HTTP 8080</text>
+  <path class="traffic" d="M610 250 L715 250 L715 455 L905 455"/>
+  <text x="733" y="447" class="label" fill="#2563eb">HTTP 8080</text>
+
+  <path class="health" d="M610 280 L905 280"/>
+  <text x="710" y="271" class="label" fill="#15803d">GET /health:8080</text>
+  <path class="health" d="M610 297 L675 297 L675 535 L905 535"/>
+  <text x="727" y="527" class="label" fill="#15803d">GET /health:8080</text>
+
+  <path class="ssh" d="M610 475 L780 475 L780 310 L905 310"/>
+  <text x="789" y="335" class="label" fill="#7c3aed">SSH 22</text>
+  <path class="ssh" d="M610 500 L820 500 L820 510 L905 510"/>
+  <text x="826" y="494" class="label" fill="#7c3aed">SSH 22</text>
+
+  <path class="blocked" d="M610 565 L765 565"/>
+  <path d="M773 550 L803 580 M803 550 L773 580" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+  <text x="620" y="607" class="label" fill="#dc2626">Прямой HTTP 8080 с myvm запрещён web-sec</text>
+
+  <text x="315" y="693" class="note">Схема отражает конфигурацию до удаления ресурсов; после проверки инфраструктура удалена.</text>
+</svg>
