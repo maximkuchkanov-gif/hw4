@@ -15,7 +15,7 @@ resource "yandex_compute_instance" "web" {
   boot_disk {
     initialize_params {
       image_id = data.yandex_compute_image.ubuntu.id
-      type     = "network-hdd"
+      type     = count.index == 0 ? "network-hdd" : "network-ssd"
       size     = 10
     }
   }
