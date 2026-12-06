@@ -1,0 +1,40 @@
+#cloud-config
+datasource:
+  Ec2:
+    strict_id: false
+
+ssh_pwauth: false
+
+users:
+  - name: ubuntu
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${ssh_key}
+
+write_files:
+  - path: /opt/server.py
+    permissions: '0644'
+    encoding: b64
+    content: ${server_code}
+
+  - path: /etc/systemd/system/web.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=HTTP server
+      After=network.target
+
+      [Service]
+      User=ubuntu
+      Environment=INSTANCE_NAME=${name}
+      ExecStart=/usr/bin/python3 /opt/server.py
+      Restart=on-failure
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now web.service
